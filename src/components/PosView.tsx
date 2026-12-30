@@ -152,7 +152,7 @@ export function PosView() {
                   )}
                   <span className="mb-1.5 text-3xl transition-transform duration-200 group-hover:scale-110 sm:mb-2 sm:text-4xl">{product.emoji}</span>
                   <p className="text-xs font-bold leading-tight text-foreground sm:text-sm">{product.name}</p>
-                  <p className="mt-0.5 text-xs font-extrabold text-primary sm:text-sm sm:mt-1">{formatCurrency(product.price)}</p>
+                  <p className="mt-0.5 text-xs font-semibold text-primary sm:text-sm sm:mt-1">{formatCurrency(product.price)}</p>
                   <p className={cn('mt-0.5 text-[10px] font-medium sm:text-[11px]', out ? 'text-destructive' : 'text-muted-foreground')}>
                     {out ? 'Out of stock' : `${product.stock} left`}
                   </p>
@@ -368,7 +368,7 @@ function CartContent({
             <span>Tax (5%)</span>
             <span className="font-medium">{formatCurrency(cartTax)}</span>
           </div>
-          <div className="flex justify-between border-t border-border pt-2.5 text-lg font-extrabold text-foreground">
+          <div className="flex justify-between border-t border-border pt-2.5 text-lg font-semibold text-foreground">
             <span>Total</span>
             <span>{formatCurrency(cartTotal)}</span>
           </div>
@@ -421,7 +421,7 @@ function ReceiptModal({ order, onClose }: { order: Order; onClose: () => void })
           <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-primary dark:bg-brand-950">
             <CheckCircle2 size={36} />
           </div>
-          <h3 className="font-display text-lg font-extrabold text-foreground">Payment Complete</h3>
+          <h3 className="font-display text-lg font-semibold text-foreground">Payment Complete</h3>
           <p className="text-sm font-medium text-muted-foreground">Order {order.id}</p>
         </div>
 
@@ -441,7 +441,7 @@ function ReceiptModal({ order, onClose }: { order: Order; onClose: () => void })
           <div className="flex justify-between text-muted-foreground">
             <span>Tax</span><span>{formatCurrency(order.tax)}</span>
           </div>
-          <div className="flex justify-between border-t border-border pt-2 text-base font-extrabold text-foreground">
+          <div className="flex justify-between border-t border-border pt-2 text-base font-semibold text-foreground">
             <span>Total</span><span>{formatCurrency(order.total)}</span>
           </div>
           <div className="flex justify-between pt-1 text-xs text-muted-foreground">

@@ -47,9 +47,6 @@ export function LoginView() {
     <div className="flex min-h-screen">
       {/* Left brand panel */}
       <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-neutral-900 p-12 lg:flex">
-        <div className="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-900 to-brand-950/30" />
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-600/10 blur-3xl" />
-        <div className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-accent-500/5 blur-3xl" />
 
         <div className="relative z-10">
           <picture className="block h-20 w-72">
@@ -59,12 +56,11 @@ export function LoginView() {
 
         <div className="relative z-10 space-y-8">
           <div>
-            <h1 className="font-display text-4xl font-extrabold leading-tight text-white">
+            <h1 className="font-display text-4xl font-semibold leading-tight text-white">
               Run your store<br />with confidence.
             </h1>
             <p className="mt-4 max-w-md text-base text-neutral-400">
-              Complete POS solution with checkout, inventory, sales reporting,
-              and real-time analytics — all in one beautiful interface.
+              Checkout, inventory, and sales reports for the daily work of a neighborhood shop.
             </p>
           </div>
 
@@ -102,7 +98,7 @@ export function LoginView() {
             </picture>
           </div>
 
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">Welcome back</h2>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">Sign in</h2>
           <p className="mt-1.5 text-sm text-muted-foreground">Sign in to your account to continue</p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
@@ -167,8 +163,8 @@ export function LoginView() {
           </form>
 
           <div className="mt-8 border-t border-border pt-6">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Quick Demo Access
+            <p className="mb-3 text-xs font-semibold text-muted-foreground">
+              Demo accounts
             </p>
             <div className="space-y-2.5">
               {DEMO_ACCOUNTS.map((demo) => (

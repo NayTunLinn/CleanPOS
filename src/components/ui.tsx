@@ -8,7 +8,7 @@ export function Card({ className, children, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-xl border border-border bg-card text-card-foreground transition-shadow duration-200 dark:shadow-none',
+        'rounded-lg border border-border bg-card text-card-foreground',
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export function Button({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center transition-all duration-200 outline-none disabled:opacity-40 disabled:pointer-events-none',
+      'inline-flex items-center justify-center transition-colors duration-150 outline-none disabled:opacity-40 disabled:pointer-events-none',
         variants[variant],
         sizes[size],
         className,
@@ -93,9 +93,9 @@ interface MoneyCellProps {
 export function MoneyCell({ value, emphasis = 'default', className }: MoneyCellProps) {
   const tone =
     emphasis === 'strong'
-      ? 'font-display font-extrabold text-foreground'
+      ? 'font-display font-semibold text-foreground'
       : emphasis === 'primary'
-        ? 'font-display font-extrabold text-primary'
+        ? 'font-display font-semibold text-primary'
         : 'font-medium text-muted-foreground';
   return (
     <span

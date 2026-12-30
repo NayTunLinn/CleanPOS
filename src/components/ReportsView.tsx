@@ -106,7 +106,7 @@ export function ReportsView() {
     <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
       <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">Reports</h1>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Reports</h1>
           <p className="mt-0.5 text-sm font-medium text-muted-foreground">Sales by invoice and product breakdown</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -214,7 +214,7 @@ function InvoiceReport({
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
                   <th className="px-4 py-3 sm:px-5 sm:py-3.5">Invoice</th>
                   <th className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">Date & Time</th>
                   <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Items</th>
@@ -251,10 +251,10 @@ function InvoiceReport({
               </tbody>
               <tfoot>
                 <tr className="border-t-2 border-border bg-muted/40">
-                  <td className="px-4 py-3.5 font-display text-sm font-extrabold text-foreground sm:px-5" colSpan={2}>
+                  <td className="px-4 py-3.5 font-display text-sm font-semibold text-foreground sm:px-5" colSpan={2}>
                     GRAND TOTAL
                   </td>
-                  <td className="px-4 py-3.5 text-right font-display text-sm font-extrabold text-foreground sm:px-5">{grandTotalItems}</td>
+                  <td className="px-4 py-3.5 text-right font-display text-sm font-semibold text-foreground sm:px-5">{grandTotalItems}</td>
                   <td className="px-4 py-3.5 text-right sm:px-5"><div className="flex justify-end"><MoneyCell value={formatCurrency(grandTotalSubtotal)} emphasis="strong" /></div></td>
                   <td className="px-4 py-3.5 text-right sm:px-5"><div className="flex justify-end"><MoneyCell value={formatCurrency(grandTotalTax)} emphasis="strong" /></div></td>
                   <td className="px-4 py-3.5 text-right sm:px-5"><div className="flex justify-end"><MoneyCell value={formatCurrency(grandTotalTotal)} emphasis="primary" className="text-base" /></div></td>
@@ -308,7 +308,7 @@ function ProductReport({
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
                   <th className="px-4 py-3 sm:px-5 sm:py-3.5">Product</th>
                   <th className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">Category</th>
                   <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Qty</th>
@@ -343,7 +343,7 @@ function ProductReport({
                       <div className="flex items-center justify-end gap-2">
                         <div className="h-1.5 w-16 overflow-hidden rounded-full bg-muted sm:w-24">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600"
+                            className="h-full rounded-full bg-primary"
                             style={{ width: `${(row.netSales / maxNetSales) * 100}%` }}
                           />
                         </div>
@@ -357,10 +357,10 @@ function ProductReport({
               </tbody>
               <tfoot>
                 <tr className="border-t-2 border-border bg-muted/40">
-                  <td className="px-4 py-3.5 font-display text-sm font-extrabold text-foreground sm:px-5" colSpan={2}>
+                  <td className="px-4 py-3.5 font-display text-sm font-semibold text-foreground sm:px-5" colSpan={2}>
                     GRAND TOTAL
                   </td>
-                  <td className="px-4 py-3.5 text-right font-display text-sm font-extrabold text-foreground sm:px-5">{qtyGrandTotal}</td>
+                  <td className="px-4 py-3.5 text-right font-display text-sm font-semibold text-foreground sm:px-5">{qtyGrandTotal}</td>
                   <td className="hidden sm:table-cell" />
                   <td className="hidden px-4 py-3.5 text-right sm:table-cell sm:px-5"><div className="flex justify-end"><MoneyCell value={formatCurrency(grossSalesGrandTotal)} emphasis="strong" className="text-muted-foreground" /></div></td>
                   <td className="hidden px-4 py-3.5 text-right sm:table-cell sm:px-5"><div className="flex justify-end"><MoneyCell value={formatCurrency(taxGrandTotal)} emphasis="strong" className="text-muted-foreground" /></div></td>
@@ -394,7 +394,7 @@ function SummaryCard({
       <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl ring-1', accent, ring)}>
         <Icon size={20} />
       </div>
-      <p className="mt-3.5 font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">{value}</p>
+      <p className="mt-3.5 font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{value}</p>
       <p className="text-sm font-medium text-muted-foreground">{label}</p>
     </Card>
   );

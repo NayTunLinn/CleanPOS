@@ -68,7 +68,7 @@ export function OrdersView() {
   return (
     <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
       <div className="mb-5 sm:mb-7">
-        <h1 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">Orders</h1>
+        <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Orders</h1>
         <p className="mt-0.5 text-sm font-medium text-muted-foreground">
           {filtered.length} {filtered.length === 1 ? 'order' : 'orders'} · {formatCurrency(totalRevenue)} total
         </p>
@@ -196,7 +196,7 @@ function OrderRow({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-extrabold text-foreground">{order.id}</span>
+              <span className="truncate font-semibold text-foreground">{order.id}</span>
               <Badge variant="success" className="shrink-0">{order.status}</Badge>
             </div>
             <p className="mt-0.5 text-xs font-medium text-muted-foreground">
@@ -206,7 +206,7 @@ function OrderRow({
         </div>
         <div className="flex items-center gap-2 sm:gap-4">
           <div className="text-right">
-            <p className="text-sm font-extrabold text-foreground">{formatCurrency(order.total)}</p>
+            <p className="text-sm font-semibold text-foreground">{formatCurrency(order.total)}</p>
             <p className="text-xs font-medium capitalize text-muted-foreground">{itemCount} items · {order.paymentMethod}</p>
           </div>
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -240,7 +240,7 @@ function OrderRow({
             <div className="flex justify-between text-muted-foreground">
               <span>Tax</span><span className="font-medium">{formatCurrency(order.tax)}</span>
             </div>
-            <div className="flex justify-between pt-1 font-display text-base font-extrabold text-foreground">
+            <div className="flex justify-between pt-1 font-display text-base font-semibold text-foreground">
               <span>Total</span><span>{formatCurrency(order.total)}</span>
             </div>
           </div>
@@ -285,38 +285,38 @@ function InvoiceModal({ order, onClose }: { order: Order; onClose: () => void })
         {/* Invoice header */}
         <div className="border-b border-border px-4 py-4 sm:px-6 sm:py-5">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-soft">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow-soft">
               <Store size={22} />
             </div>
             <div>
-              <p className="font-display text-lg font-extrabold text-foreground">MiniMart</p>
+              <p className="font-display text-lg font-semibold text-foreground">MiniMart</p>
               <p className="text-xs font-medium text-muted-foreground">123 Main Street · Yangon, Myanmar · Tel: (555) 010-2030</p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-y-3 rounded-xl border border-border bg-muted/50 p-4 text-sm">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Order ID</p>
+              <p className="text-xs font-semibold  text-muted-foreground">Order ID</p>
               <p className="font-bold text-foreground">{order.id}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</p>
+              <p className="text-xs font-semibold  text-muted-foreground">Status</p>
               <span className="badge bg-brand-50 text-brand-700 capitalize dark:bg-brand-950 dark:text-brand-300">{order.status}</span>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Date</p>
+              <p className="text-xs font-semibold  text-muted-foreground">Date</p>
               <p className="font-bold text-foreground">{formatDate(order.createdAt)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Time</p>
+              <p className="text-xs font-semibold  text-muted-foreground">Time</p>
               <p className="font-bold text-foreground">{formatTime(order.createdAt)}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Payment</p>
+              <p className="text-xs font-semibold  text-muted-foreground">Payment</p>
               <p className="font-bold capitalize text-foreground">{order.paymentMethod}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Cashier</p>
+              <p className="text-xs font-semibold  text-muted-foreground">Cashier</p>
               <p className="font-bold text-foreground">Alex Morgan</p>
             </div>
           </div>
@@ -327,7 +327,7 @@ function InvoiceModal({ order, onClose }: { order: Order; onClose: () => void })
           <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-border text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <tr className="border-b border-border text-left text-xs font-semibold  text-muted-foreground">
                 <th className="pb-2.5">Item</th>
                 <th className="pb-2.5 text-center">Qty</th>
                 <th className="pb-2.5 text-right">Price</th>
@@ -368,7 +368,7 @@ function InvoiceModal({ order, onClose }: { order: Order; onClose: () => void })
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>Tax (5%)</span><span className="font-medium">{formatCurrency(order.tax)}</span>
             </div>
-            <div className="flex justify-between border-t border-border pt-2 font-display text-base font-extrabold text-foreground">
+            <div className="flex justify-between border-t border-border pt-2 font-display text-base font-semibold text-foreground">
               <span>Total</span><span>{formatCurrency(order.total)}</span>
             </div>
           </div>

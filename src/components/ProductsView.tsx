@@ -38,7 +38,7 @@ export function ProductsView() {
     <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
       <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">Products</h1>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Products</h1>
           <p className="mt-0.5 text-sm font-medium text-muted-foreground">
             {products.length} items in catalog · {totalStock} total stock
           </p>
@@ -55,7 +55,7 @@ export function ProductsView() {
             <Package size={16} className="sm:hidden" /><Package size={18} className="hidden sm:block" />
           </div>
           <div>
-            <p className="font-display text-lg font-extrabold text-foreground sm:text-xl">{products.length}</p>
+            <p className="font-display text-lg font-semibold text-foreground sm:text-xl">{products.length}</p>
             <p className="text-[11px] font-medium text-muted-foreground sm:text-xs">Products</p>
           </div>
         </Card>
@@ -64,7 +64,7 @@ export function ProductsView() {
             <Package size={16} className="sm:hidden" /><Package size={18} className="hidden sm:block" />
           </div>
           <div>
-            <p className="font-display text-lg font-extrabold text-foreground sm:text-xl">{totalStock}</p>
+            <p className="font-display text-lg font-semibold text-foreground sm:text-xl">{totalStock}</p>
             <p className="text-[11px] font-medium text-muted-foreground sm:text-xs">Total Stock</p>
           </div>
         </Card>
@@ -73,7 +73,7 @@ export function ProductsView() {
             <AlertTriangle size={16} className="sm:hidden" /><AlertTriangle size={18} className="hidden sm:block" />
           </div>
           <div>
-            <p className="font-display text-lg font-extrabold text-foreground sm:text-xl">{lowStockCount}</p>
+            <p className="font-display text-lg font-semibold text-foreground sm:text-xl">{lowStockCount}</p>
             <p className="text-[11px] font-medium text-muted-foreground sm:text-xs">Low Stock</p>
           </div>
         </Card>
@@ -93,7 +93,7 @@ export function ProductsView() {
       <Card className="hidden overflow-hidden sm:block">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
               <th className="px-5 py-3.5">Product</th>
               <th className="px-5 py-3.5">Category</th>
               <th className="px-5 py-3.5">SKU</th>

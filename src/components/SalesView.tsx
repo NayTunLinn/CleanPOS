@@ -103,7 +103,7 @@ export function SalesView() {
     <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
       <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">Sales Report</h1>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Sales Report</h1>
           <p className="mt-0.5 text-sm font-medium text-muted-foreground">Track revenue and performance</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -142,7 +142,7 @@ export function SalesView() {
               <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl ring-1', stat.accent, stat.ring)}>
                 <Icon size={20} />
               </div>
-              <p className="mt-3.5 font-display text-2xl font-extrabold tracking-tight text-foreground">{stat.value}</p>
+              <p className="mt-3.5 font-display text-2xl font-semibold tracking-tight text-foreground">{stat.value}</p>
               <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
             </Card>
           );
@@ -173,7 +173,7 @@ export function SalesView() {
                   <div className="flex-1">
                     <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-all duration-700"
+                        className="h-full rounded-full bg-primary transition-all duration-700"
                         style={{ width: `${(data.revenue / maxCatRevenue) * 100}%` }}
                       />
                     </div>
@@ -206,7 +206,7 @@ export function SalesView() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-display text-lg font-extrabold text-foreground">{formatCurrency(cardRevenue)}</p>
+                  <p className="font-display text-lg font-semibold text-foreground">{formatCurrency(cardRevenue)}</p>
                   <p className="text-xs font-medium text-muted-foreground">
                     {totalRevenue > 0 ? Math.round((cardRevenue / totalRevenue) * 100) : 0}%
                   </p>
@@ -223,7 +223,7 @@ export function SalesView() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-display text-lg font-extrabold text-foreground">{formatCurrency(cashRevenue)}</p>
+                  <p className="font-display text-lg font-semibold text-foreground">{formatCurrency(cashRevenue)}</p>
                   <p className="text-xs font-medium text-muted-foreground">
                     {totalRevenue > 0 ? Math.round((cashRevenue / totalRevenue) * 100) : 0}%
                   </p>
@@ -249,7 +249,7 @@ export function SalesView() {
           <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
                 <th className="px-4 py-3 sm:px-5 sm:py-3.5">Date</th>
                 <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Orders</th>
                 <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Items</th>
@@ -272,7 +272,7 @@ export function SalesView() {
                     <div className="flex items-center justify-end gap-2">
                       <div className="h-1.5 w-12 overflow-hidden rounded-full bg-muted sm:w-24">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600"
+                          className="h-full rounded-full bg-primary"
                           style={{ width: `${(data.revenue / maxDailyRevenue) * 100}%` }}
                         />
                       </div>

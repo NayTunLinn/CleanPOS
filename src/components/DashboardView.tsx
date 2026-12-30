@@ -1,4 +1,4 @@
-import { TrendingUp, ShoppingBag, Receipt, Package, ArrowUpRight, Zap } from 'lucide-react';
+import { TrendingUp, ShoppingBag, Receipt, Package, ArrowUpRight } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import { formatCurrency, formatTime } from '@/lib/format';
 import { Card } from '@/components/ui';
@@ -38,13 +38,12 @@ export function DashboardView() {
     <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
       <div className="mb-5 flex items-center justify-between sm:mb-7">
         <div>
-          <h1 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">Dashboard</h1>
+          <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Dashboard</h1>
           <p className="mt-0.5 text-sm font-medium text-muted-foreground">Sales overview and performance</p>
         </div>
-        <div className="hidden items-center gap-2 rounded-xl bg-card px-4 py-2.5 shadow-soft sm:flex">
-          <Zap size={16} className="text-primary" />
+        <div className="hidden items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 sm:flex">
           <span className="text-xs font-semibold text-muted-foreground">Live data</span>
-          <span className="flex h-2 w-2 animate-pulse rounded-full bg-primary" />
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
         </div>
       </div>
 
@@ -63,7 +62,7 @@ export function DashboardView() {
                   <Icon size={20} />
                 </div>
               </div>
-              <p className="mt-3.5 font-display text-2xl font-extrabold tracking-tight text-foreground">{stat.value}</p>
+              <p className="mt-3.5 font-display text-2xl font-semibold tracking-tight text-foreground">{stat.value}</p>
               <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
             </Card>
           );
@@ -95,7 +94,7 @@ export function DashboardView() {
                     </div>
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-all duration-700"
+                        className="h-full rounded-full bg-primary transition-[width] duration-300"
                         style={{ width: `${(p.revenue / maxRevenue) * 100}%` }}
                       />
                     </div>
