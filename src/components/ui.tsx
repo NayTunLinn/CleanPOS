@@ -32,7 +32,7 @@ export function Button({
 }: ButtonProps) {
   const variants = {
     primary:
-      'bg-foreground text-background hover:bg-foreground/90 active:scale-[.98] focus-visible:ring-2 focus-visible:ring-ring/30',
+      'bg-primary text-primary-foreground hover:bg-primary-hover active:scale-[.99] focus-visible:ring-2 focus-visible:ring-ring/30',
     secondary:
       'bg-muted text-foreground hover:bg-muted/80 active:scale-[.98] focus-visible:ring-2 focus-visible:ring-ring/30',
     ghost:

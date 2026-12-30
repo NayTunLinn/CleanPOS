@@ -54,7 +54,7 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
                 className={cn(
                   'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
                   active
-                    ? 'bg-foreground text-background'
+                    ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                 )}
               >
@@ -66,7 +66,7 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
                   </span>
                 )}
                 {active && (
-                  <span className="absolute -left-3 top-1/2 hidden h-6 w-1 -translate-y-1/2 rounded-full bg-primary lg:block" />
+                  <span className="absolute -left-3 top-1/2 hidden h-6 w-1 -translate-y-1/2 rounded-full bg-accent lg:block" />
                 )}
               </button>
             );
