@@ -103,7 +103,7 @@ export function ReportsView() {
   const hasData = filteredOrders.length > 0;
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
+    <div className="h-full overflow-y-auto bg-background p-3 sm:p-4">
       <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Reports</h1>
@@ -215,12 +215,12 @@ function InvoiceReport({
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
-                  <th className="px-4 py-3 sm:px-5 sm:py-3.5">Invoice</th>
+                  <th className="px-3 py-2.5 sm:px-4">Invoice</th>
                   <th className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">Date & Time</th>
-                  <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Items</th>
-                  <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Subtotal</th>
-                  <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Tax</th>
-                  <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Total</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Items</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Subtotal</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Tax</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Total</th>
                   <th className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">Payment</th>
                 </tr>
               </thead>
@@ -229,19 +229,19 @@ function InvoiceReport({
                   const itemCount = o.items.reduce((s, i) => s + i.quantity, 0);
                   return (
                     <tr key={o.id} className="border-b border-border/50 transition hover:bg-muted/30">
-                      <td className="px-4 py-3 sm:px-5 sm:py-3.5">
+                      <td className="px-3 py-2.5 sm:px-4">
                         <span className="font-bold text-foreground">{o.id}</span>
                         <p className="mt-0.5 text-xs font-medium text-muted-foreground sm:hidden">
                           {formatDate(o.createdAt)} · {formatTime(o.createdAt)}
                         </p>
                       </td>
-                      <td className="hidden px-4 py-3 text-sm text-muted-foreground sm:table-cell sm:px-5 sm:py-3.5">
+                      <td className="hidden px-3 py-2.5 text-sm text-muted-foreground sm:table-cell sm:px-5 sm:py-3.5">
                         {formatDate(o.createdAt)} · {formatTime(o.createdAt)}
                       </td>
-                      <td className="px-4 py-3 text-right text-sm font-medium text-muted-foreground sm:px-5 sm:py-3.5">{itemCount}</td>
-                      <td className="px-4 py-3 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(o.subtotal)} /></div></td>
-                      <td className="px-4 py-3 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(o.tax)} /></div></td>
-                      <td className="px-4 py-3 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(o.total)} emphasis="strong" /></div></td>
+                      <td className="px-3 py-2.5 text-right text-sm font-medium text-muted-foreground sm:px-5 sm:py-3.5">{itemCount}</td>
+                      <td className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(o.subtotal)} /></div></td>
+                      <td className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(o.tax)} /></div></td>
+                      <td className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(o.total)} emphasis="strong" /></div></td>
                       <td className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">
                         <Badge variant="neutral" className="capitalize">{o.paymentMethod}</Badge>
                       </td>
@@ -251,7 +251,7 @@ function InvoiceReport({
               </tbody>
               <tfoot>
                 <tr className="border-t-2 border-border bg-muted/40">
-                  <td className="px-4 py-3.5 font-display text-sm font-semibold text-foreground sm:px-5" colSpan={2}>
+                  <td className="px-3 py-2.5 font-display text-sm font-semibold text-foreground sm:px-5" colSpan={2}>
                     GRAND TOTAL
                   </td>
                   <td className="px-4 py-3.5 text-right font-display text-sm font-semibold text-foreground sm:px-5">{grandTotalItems}</td>
@@ -309,20 +309,20 @@ function ProductReport({
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
-                  <th className="px-4 py-3 sm:px-5 sm:py-3.5">Product</th>
+                  <th className="px-3 py-2.5 sm:px-4">Product</th>
                   <th className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">Category</th>
-                  <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Qty</th>
-                  <th className="hidden px-4 py-3 text-right sm:table-cell sm:px-5 sm:py-3.5">Orders</th>
-                  <th className="hidden px-4 py-3 text-right sm:table-cell sm:px-5 sm:py-3.5">Gross</th>
-                  <th className="hidden px-4 py-3 text-right sm:table-cell sm:px-5 sm:py-3.5">Tax</th>
-                  <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Net Sales</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Qty</th>
+                  <th className="hidden px-3 py-2.5 text-right sm:table-cell sm:px-5 sm:py-3.5">Orders</th>
+                  <th className="hidden px-3 py-2.5 text-right sm:table-cell sm:px-5 sm:py-3.5">Gross</th>
+                  <th className="hidden px-3 py-2.5 text-right sm:table-cell sm:px-5 sm:py-3.5">Tax</th>
+                  <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Net Sales</th>
                   <th className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">Share</th>
                 </tr>
               </thead>
               <tbody>
                 {breakdown.map((row) => (
                   <tr key={row.product.id} className="border-b border-border/50 transition hover:bg-muted/30">
-                    <td className="px-4 py-3 sm:px-5 sm:py-3.5">
+                    <td className="px-3 py-2.5 sm:px-4">
                       <div className="flex items-center gap-2.5">
                         <span className="text-xl sm:text-2xl">{row.product.emoji}</span>
                         <div>
@@ -334,11 +334,11 @@ function ProductReport({
                     <td className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">
                       <Badge variant="neutral">{row.product.category}</Badge>
                     </td>
-                    <td className="px-4 py-3 text-right text-sm font-bold text-foreground sm:px-5 sm:py-3.5">{row.qty}</td>
-                    <td className="hidden px-4 py-3 text-right text-sm font-medium text-muted-foreground sm:table-cell sm:px-5 sm:py-3.5">{row.orderCount}</td>
-                    <td className="hidden px-4 py-3 text-right sm:table-cell sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(row.grossSales)} /></div></td>
-                    <td className="hidden px-4 py-3 text-right sm:table-cell sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(row.taxAmount)} /></div></td>
-                    <td className="px-4 py-3 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(row.netSales)} emphasis="primary" /></div></td>
+                    <td className="px-3 py-2.5 text-right text-sm font-bold text-foreground sm:px-5 sm:py-3.5">{row.qty}</td>
+                    <td className="hidden px-3 py-2.5 text-right text-sm font-medium text-muted-foreground sm:table-cell sm:px-5 sm:py-3.5">{row.orderCount}</td>
+                    <td className="hidden px-3 py-2.5 text-right sm:table-cell sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(row.grossSales)} /></div></td>
+                    <td className="hidden px-3 py-2.5 text-right sm:table-cell sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(row.taxAmount)} /></div></td>
+                    <td className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5"><div className="flex justify-end"><MoneyCell value={formatCurrency(row.netSales)} emphasis="primary" /></div></td>
                     <td className="hidden px-4 py-3 sm:table-cell sm:px-5 sm:py-3.5">
                       <div className="flex items-center justify-end gap-2">
                         <div className="h-1.5 w-16 overflow-hidden rounded-full bg-muted sm:w-24">
@@ -357,7 +357,7 @@ function ProductReport({
               </tbody>
               <tfoot>
                 <tr className="border-t-2 border-border bg-muted/40">
-                  <td className="px-4 py-3.5 font-display text-sm font-semibold text-foreground sm:px-5" colSpan={2}>
+                  <td className="px-3 py-2.5 font-display text-sm font-semibold text-foreground sm:px-5" colSpan={2}>
                     GRAND TOTAL
                   </td>
                   <td className="px-4 py-3.5 text-right font-display text-sm font-semibold text-foreground sm:px-5">{qtyGrandTotal}</td>

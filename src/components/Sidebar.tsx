@@ -35,15 +35,15 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden h-full w-20 flex-col items-center border-r border-border bg-card py-5 lg:flex lg:w-64">
-        <div className="mb-8 flex h-14 w-full items-center justify-center px-2 lg:h-16">
+      <aside className="hidden h-full w-16 flex-col items-center border-r border-border bg-card py-4 lg:flex lg:w-60">
+        <div className="mb-5 flex h-12 w-full items-center justify-center px-2 lg:h-14">
           <picture className="block h-12 w-14 lg:h-14 lg:w-48">
             <img src="/assets/logos/minimartLight.png" alt="MiniMart" className="h-full w-full object-contain dark:hidden" />
             <img src="/assets/logos/minimartDark.png" alt="MiniMart" className="hidden h-full w-full object-contain dark:block" />
           </picture>
         </div>
 
-        <nav className="flex w-full flex-1 flex-col gap-1.5 px-3">
+        <nav className="flex w-full flex-1 flex-col gap-1 px-2.5">
           {NAV.map((item) => {
             const active = view === item.id;
             const Icon = item.icon;
@@ -52,7 +52,7 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
                 key={item.id}
                 onClick={() => handleNavigate(item.id)}
                 className={cn(
-                  'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
+                  'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
                   active
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
@@ -73,11 +73,11 @@ export function Sidebar({ view, onNavigate }: SidebarProps) {
           })}
         </nav>
 
-        <div className="w-full px-3">
+        <div className="w-full px-2.5">
           <button
             onClick={toggleTheme}
             className={cn(
-              'mb-2 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/20',
+              'mb-1 flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/20',
               'text-muted-foreground hover:bg-muted hover:text-foreground',
             )}
           >

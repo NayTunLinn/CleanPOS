@@ -35,7 +35,7 @@ export function ProductsView() {
   const lowStockCount = products.filter((p) => p.stock < 15).length;
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
+    <div className="h-full overflow-y-auto bg-background p-3 sm:p-4">
       <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Products</h1>
@@ -94,29 +94,29 @@ export function ProductsView() {
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
-              <th className="px-5 py-3.5">Product</th>
-              <th className="px-5 py-3.5">Category</th>
-              <th className="px-5 py-3.5">SKU</th>
-              <th className="px-5 py-3.5 text-right">Price</th>
-              <th className="px-5 py-3.5 text-right">Stock</th>
-              <th className="px-5 py-3.5 text-right">Actions</th>
+              <th className="px-3 py-2.5">Product</th>
+              <th className="px-3 py-2.5">Category</th>
+              <th className="px-3 py-2.5">SKU</th>
+              <th className="px-3 py-2.5 text-right">Price</th>
+              <th className="px-3 py-2.5 text-right">Stock</th>
+              <th className="px-3 py-2.5 text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
             {filtered.map((p) => (
               <tr key={p.id} className="border-b border-border/50 transition hover:bg-muted/30">
-                <td className="px-5 py-3.5">
+                <td className="px-3 py-2.5">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{p.emoji}</span>
                     <span className="font-bold text-foreground">{p.name}</span>
                   </div>
                 </td>
-                <td className="px-5 py-3.5">
+                <td className="px-3 py-2.5">
                   <Badge variant="neutral">{p.category}</Badge>
                 </td>
-                <td className="px-5 py-3.5 font-mono text-sm text-muted-foreground">{p.sku}</td>
-                <td className="px-5 py-3.5 text-right font-bold text-foreground">{formatCurrency(p.price)}</td>
-                <td className="px-5 py-3.5 text-right">
+                <td className="px-3 py-2.5 font-mono text-sm text-muted-foreground">{p.sku}</td>
+                <td className="px-3 py-2.5 text-right font-bold text-foreground">{formatCurrency(p.price)}</td>
+                <td className="px-3 py-2.5 text-right">
                   {p.stock === 0 ? (
                     <Badge variant="danger">Out of stock</Badge>
                   ) : p.stock < 15 ? (
@@ -125,7 +125,7 @@ export function ProductsView() {
                     <span className="text-sm font-semibold text-muted-foreground">{p.stock}</span>
                   )}
                 </td>
-                <td className="px-5 py-3.5">
+                <td className="px-3 py-2.5">
                   <div className="flex justify-end gap-1.5">
                     <button
                       onClick={() => openEdit(p)}

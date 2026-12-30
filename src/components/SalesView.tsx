@@ -100,7 +100,7 @@ export function SalesView() {
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
+    <div className="h-full overflow-y-auto bg-background p-3 sm:p-4">
       <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Sales Report</h1>
@@ -130,13 +130,13 @@ export function SalesView() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         {stats.map((stat, idx) => {
           const Icon = stat.icon;
           return (
             <Card
               key={stat.label}
-              className="animate-fade-in-up p-4 hover:shadow-soft-md sm:p-5"
+              className="p-3 sm:p-4"
               style={{ animationDelay: `${idx * 60}ms` }}
             >
               <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl ring-1', stat.accent, stat.ring)}>
@@ -151,7 +151,7 @@ export function SalesView() {
 
       {/* Charts row */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:gap-4 lg:mt-6 lg:grid-cols-2">
-        <Card className="p-5">
+        <Card className="p-3 sm:p-4">
           <div className="mb-5 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-primary dark:bg-brand-950">
@@ -186,7 +186,7 @@ export function SalesView() {
           )}
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-3 sm:p-4">
           <h2 className="mb-5 font-display text-base font-bold text-foreground">Payment Methods</h2>
           {filteredOrders.length === 0 ? (
             <div className="flex h-40 flex-col items-center justify-center text-center">
@@ -250,25 +250,25 @@ export function SalesView() {
           <table className="w-full">
             <thead>
               <tr className="border-b border-border bg-muted/50 text-left text-xs font-semibold  text-muted-foreground">
-                <th className="px-4 py-3 sm:px-5 sm:py-3.5">Date</th>
-                <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Orders</th>
-                <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Items</th>
-                <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Revenue</th>
-                <th className="px-4 py-3 text-right sm:px-5 sm:py-3.5">Share</th>
+                <th className="px-3 py-2.5 sm:px-4">Date</th>
+                <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Orders</th>
+                <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Items</th>
+                <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Revenue</th>
+                <th className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">Share</th>
               </tr>
             </thead>
             <tbody>
               {dailyBreakdown.map(([date, data]) => (
                 <tr key={date} className="border-b border-border/50 transition hover:bg-muted/30">
-                  <td className="px-4 py-3 text-sm font-semibold text-foreground sm:px-5 sm:py-3.5">{date}</td>
-                  <td className="px-4 py-3 text-right text-sm font-medium text-muted-foreground sm:px-5 sm:py-3.5">{data.orders}</td>
-                  <td className="px-4 py-3 text-right text-sm font-medium text-muted-foreground sm:px-5 sm:py-3.5">{data.items}</td>
-                  <td className="px-4 py-3 text-right sm:px-5 sm:py-3.5">
+                  <td className="px-3 py-2.5 text-sm font-semibold text-foreground sm:px-5 sm:py-3.5">{date}</td>
+                  <td className="px-3 py-2.5 text-right text-sm font-medium text-muted-foreground sm:px-5 sm:py-3.5">{data.orders}</td>
+                  <td className="px-3 py-2.5 text-right text-sm font-medium text-muted-foreground sm:px-5 sm:py-3.5">{data.items}</td>
+                  <td className="px-3 py-2.5 text-right sm:px-5 sm:py-3.5">
                     <div className="flex justify-end">
                       <MoneyCell value={formatCurrency(data.revenue)} emphasis="strong" />
                     </div>
                   </td>
-                  <td className="px-4 py-3 sm:px-5 sm:py-3.5">
+                  <td className="px-3 py-2.5 sm:px-4">
                     <div className="flex items-center justify-end gap-2">
                       <div className="h-1.5 w-12 overflow-hidden rounded-full bg-muted sm:w-24">
                         <div

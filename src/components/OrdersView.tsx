@@ -66,7 +66,7 @@ export function OrdersView() {
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
+    <div className="h-full overflow-y-auto bg-background p-3 sm:p-4">
       <div className="mb-5 sm:mb-7">
         <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Orders</h1>
         <p className="mt-0.5 text-sm font-medium text-muted-foreground">

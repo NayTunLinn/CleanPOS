@@ -35,8 +35,8 @@ export function DashboardView() {
   const maxRevenue = topProducts[0]?.revenue ?? 1;
 
   return (
-    <div className="h-full overflow-y-auto bg-background p-4 sm:p-6">
-      <div className="mb-5 flex items-center justify-between sm:mb-7">
+    <div className="h-full overflow-y-auto bg-background p-3 sm:p-4">
+      <div className="mb-4 flex items-center justify-between sm:mb-5">
         <div>
           <h1 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">Dashboard</h1>
           <p className="mt-0.5 text-sm font-medium text-muted-foreground">Sales overview and performance</p>
@@ -48,14 +48,13 @@ export function DashboardView() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {stats.map((stat, idx) => {
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        {stats.map((stat) => {
           const Icon = stat.icon;
           return (
             <Card
               key={stat.label}
-              className="animate-fade-in-up p-4 hover:shadow-soft-md sm:p-5"
-              style={{ animationDelay: `${idx * 60}ms` }}
+              className="p-3 sm:p-4"
             >
               <div className="flex items-center justify-between">
                 <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl ring-1', stat.accent, stat.ring)}>
@@ -71,8 +70,8 @@ export function DashboardView() {
 
       {/* Charts row */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:gap-4 lg:mt-6 lg:grid-cols-3">
-        <Card className="p-5 lg:col-span-2">
-          <div className="mb-5 flex items-center justify-between">
+        <Card className="p-3 sm:p-4 lg:col-span-2">
+          <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-foreground">Top Products</h2>
             <span className="badge bg-muted text-muted-foreground">By Revenue</span>
           </div>
@@ -106,8 +105,8 @@ export function DashboardView() {
           )}
         </Card>
 
-        <Card className="p-5">
-          <div className="mb-5 flex items-center gap-2">
+        <Card className="p-3 sm:p-4">
+          <div className="mb-3 flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-50 text-accent-600 dark:bg-accent-950 dark:text-accent-400">
               <Package size={16} />
             </div>
@@ -144,7 +143,7 @@ export function DashboardView() {
       </div>
 
       {/* Recent orders */}
-      <Card className="mt-4 p-4 sm:mt-6 sm:p-5">
+      <Card className="mt-3 p-3 sm:mt-4 sm:p-4">
         <h2 className="mb-4 font-display text-base font-bold text-foreground">Recent Orders</h2>
         {orders.length === 0 ? (
           <div className="flex h-40 flex-col items-center justify-center text-center">

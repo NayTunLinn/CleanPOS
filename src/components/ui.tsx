@@ -46,8 +46,8 @@ export function Button({
   };
   const sizes = {
     sm: 'px-3 py-1.5 text-sm rounded-lg gap-1.5 font-semibold',
-    md: 'px-4 py-2.5 text-sm rounded-xl gap-2 font-semibold',
-    lg: 'px-6 py-3 text-base rounded-xl gap-2 font-bold',
+    md: 'px-3.5 py-2 text-sm rounded-lg gap-2 font-semibold',
+    lg: 'px-5 py-2.5 text-sm rounded-lg gap-2 font-semibold',
   };
   return (
     <button

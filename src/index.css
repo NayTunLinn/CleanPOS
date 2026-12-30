@@ -193,7 +193,7 @@
 
 @layer components {
   .input-base {
-    @apply w-full rounded-lg px-3.5 py-2.5 text-sm outline-none transition-colors duration-150 placeholder:text-muted-foreground;
+    @apply w-full rounded-lg px-3 py-2 text-sm outline-none transition-colors duration-150 placeholder:text-muted-foreground;
     background-color: var(--muted);
     border: 1px solid var(--input);
     color: var(--foreground);
@@ -208,7 +208,7 @@
   }
 
   .input-search {
-    @apply w-full rounded-lg py-2.5 pl-10 pr-4 text-sm outline-none transition-colors duration-150 placeholder:text-muted-foreground;
+    @apply w-full rounded-lg py-2 pl-10 pr-4 text-sm outline-none transition-colors duration-150 placeholder:text-muted-foreground;
     background-color: var(--card);
     border: 1px solid var(--input);
     color: var(--foreground);
@@ -222,6 +222,6 @@
   }
 
   .badge {
-    @apply inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold;
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold;
   }
 }
